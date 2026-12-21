@@ -1,0 +1,18 @@
+[package]
+name = "rust-photo-viewer"
+version = "0.1.0"
+edition = "2021"
+description = "Native Windows 11 photo viewer with a Windows 7 Photo Viewer-inspired layout"
+
+[dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_GdiPlus",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_Controls",
+  "Win32_UI_Controls_Dialogs",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com"
+] }
