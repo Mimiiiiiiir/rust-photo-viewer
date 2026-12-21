@@ -14,24 +14,36 @@ jobs:
   build:
     runs-on: windows-latest
 
-    defaults:
-      run:
-        working-directory: rust-photo-viewer
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Locate Cargo.toml
+        shell: pwsh
+        run: |
+          $cargo = Get-ChildItem -Path . -Filter Cargo.toml -Recurse |
+            Where-Object { $_.FullName -notmatch '\\target\\' } |
+            Select-Object -First 1
+
+          if (-not $cargo) {
+            throw "Cargo.toml not found"
+          }
+
+          $project = $cargo.Directory.FullName
+          "PROJECT_DIR=$project" >> $env:GITHUB_ENV
+          Write-Host "Project found: $project"
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-pc-windows-msvc
 
-      - name: Build Release
-        run: cargo build --release --target x86_64-pc-windows-msvc
+      - name: Build
+        shell: pwsh
+        run: |
+          Set-Location $env:PROJECT_DIR
+          cargo build --release
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: Rust-Photo-Viewer-Windows-x64
-          path: rust-photo-viewer/target/x86_64-pc-windows-msvc/release/rust-photo-viewer.exe
+          path: rust-photo-viewer/target/release/rust-photo-viewer.exe
