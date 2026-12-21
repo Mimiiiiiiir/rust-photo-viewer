@@ -262,7 +262,7 @@ fn main() {
         );
         if hwnd == 0 { return; }
         let mut msg: MSG = zeroed();
-        while GetMessageW(&mut msg, 0, 0, 0) > 0 {
+        while GetMessageW(&mut msg, null_mut(), 0, 0) > 0 {
             TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
